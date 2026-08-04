@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGENTS.md Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg class="icon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>AGENTS.md Manager</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <button id="nav-common" class="nav-item active" onclick="selectItem('common')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-title">通用配置</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="section-header">
+            <span>AGENT 列表</span>
+          </div>
+          <div id="agent-list" class="agent-list">
+            <!-- 动态生成 Agent 列表条目 -->
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-add" onclick="addAgent()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>添加 AGENTS.md</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右侧主编辑区 -->
+    <main class="main-content">
+      <header class="editor-header">
+        <div class="title-container">
+          <h1 id="item-title" class="item-title">通用配置</h1>
+          <input type="text" id="item-title-input" class="item-title-input hidden" placeholder="Agent 名称">
+        </div>
+        <div class="actions">
+          <div id="sync-control" class="sync-control hidden">
+            <label class="toggle-switch">
+              <input type="checkbox" id="header-sync-toggle" onchange="handleHeaderSyncToggle(this)">
+              <span class="slider"></span>
+            </label>
+            <span class="sync-label">同步通用配置</span>
+          </div>
+          <button class="btn-save" onclick="saveAll()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>保存全部 (Ctrl+S)</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="file-info-bar">
+        <span class="info-label">目标路径:</span>
+        <span id="file-path" class="file-path">全局通用设置 (保存在 config.json)</span>
+        <span id="sync-status-badge" class="sync-badge hidden">已启用同步</span>
+      </div>
+
+      <div id="editor-wrapper" class="editor-wrapper">
+        <!-- 开启同步的 Agent 展示的折叠通用配置只读预览框 -->
+        <div id="common-preview-container" class="common-preview-container hidden">
+          <div class="common-preview-header" onclick="toggleCommonPreview()">
+            <svg class="common-preview-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>通用配置内容 (只读)</span>
+          </div>
+          <div id="common-preview-body" class="common-preview-body hidden">
+            <textarea id="common-preview-textarea" readonly spellcheck="false" placeholder="（通用配置暂无内容）"></textarea>
+          </div>
+        </div>
+
+        <textarea id="editor-textarea" placeholder="在此输入 Markdown 内容..." spellcheck="false"></textarea>
+      </div>
+
+      <footer class="status-bar">
+        <span id="status-text">就绪</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
