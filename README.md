@@ -32,7 +32,7 @@
 
 - **后端**：Python 3 (`pywebview`)
 - **前端**：HTML5, CSS3, Vanilla JavaScript
-- **打包**：PyInstaller（单文件免安装 `.exe`）
+- **打包**：PyInstaller（绿色便携版）
 
 ---
 
@@ -40,7 +40,7 @@
 
 ### 方式一：运行可执行文件（推荐普通用户）
 
-直接在 [Releases](../../releases) 页面下载编译好的 `AgentsMdEditor.exe`，双击即可运行。
+直接在 [Releases](../../releases) 页面下载编译好的便携版 `AgentsMdEditor.zip`，解压后双击 `AgentsMdEditor/AgentsMdEditor.exe` 即可运行。
 
 ### 方式二：从源码运行
 
@@ -62,15 +62,15 @@
 
 ---
 
-## 📦 打包单文件 `.exe`
+## 📦 打包绿色便携版
 
-使用 PyInstaller 打包生成独立的可执行文件：
+使用 PyInstaller 打包生成便携版目录：
 
 ```bash
 pyinstaller build.spec
 ```
 
-打包完成后，单文件可执行程序将生成在 `dist/AgentsMdEditor.exe`。
+打包完成后，应用程序目录将生成在 `dist/AgentsMdEditor`。
 
 ---
 
