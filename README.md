@@ -6,6 +6,14 @@
 
 ---
 
+## ⬇️ 下载
+
+**便携版**：[AgentsMdEditor.zip](https://github.com/LainZare/AgentsMdEditor/releases/download/0.0.1/AgentsMdEditor.zip)
+
+**单文件版**：[AgentsMdEditor.exe](https://github.com/LainZare/AgentsMdEditor/releases/download/0.0.1/AgentsMdEditor.exe)
+
+---
+
 ## ✨ 核心特性
 
 - **通用配置同步**：在一处编写通用规则，保存时自动拼接写入各 Agent 的配置文件中（`通用配置 + 独有配置`）。
